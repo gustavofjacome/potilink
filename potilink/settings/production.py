@@ -1,4 +1,4 @@
-"""Configurações para ambiente de produção (Render e PythonAnywhere)."""
+"""Configurações para ambiente de produção (Koyeb, Render e PythonAnywhere)."""
 
 import os
 
@@ -8,14 +8,15 @@ SECRET_KEY = os.environ.get("SECRET_KEY")
 
 DEBUG = os.environ.get("DEBUG", "False").lower() == "true"
 
-RENDER_EXTERNAL_HOSTNAME = os.environ.get("RENDER_EXTERNAL_HOSTNAME")
 ALLOWED_HOSTS = [
     host.strip()
     for host in os.environ.get("ALLOWED_HOSTS", "").split(",")
     if host.strip()
 ]
-if RENDER_EXTERNAL_HOSTNAME and RENDER_EXTERNAL_HOSTNAME not in ALLOWED_HOSTS:
-    ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
+for env_host in ("RENDER_EXTERNAL_HOSTNAME", "KOYEB_PUBLIC_DOMAIN"):
+    hostname = os.environ.get(env_host)
+    if hostname and hostname not in ALLOWED_HOSTS:
+        ALLOWED_HOSTS.append(hostname)
 
 DATABASE_URL = os.environ.get("DATABASE_URL")
 if DATABASE_URL:

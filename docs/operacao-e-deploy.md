@@ -45,6 +45,20 @@ O repositório contém os artefatos necessários para provisionamento automátic
 | `WEB_CONCURRENCY` | `render.yaml` | Número de workers Gunicorn/Uvicorn (`4`) |
 | `ADMIN_PASSWORD` | Opcional (manual) | Se definida, cria automaticamente o superusuário `admin` durante o `build.sh` |
 
+## Deploy no Koyeb
+
+O repositório inclui `.python-version`, `Procfile` e `start.sh` para deploy direto a partir do GitHub:
+
+1. Criar um banco PostgreSQL no Koyeb (ou Neon) e copiar a `DATABASE_URL`.
+2. Criar um **Web Service** conectado ao repositório `potilink` (branch `main`, Buildpack Python).
+3. Definir as variáveis de ambiente:
+   - `DJANGO_SETTINGS_MODULE=potilink.settings.production`
+   - `SECRET_KEY=<chave-aleatoria>`
+   - `DEBUG=False`
+   - `DATABASE_URL=<connection-string-postgres>`
+   - `ADMIN_PASSWORD=<senha-opcional>` (cria o superusuário `admin` automaticamente)
+4. O domínio público é reconhecido automaticamente via `KOYEB_PUBLIC_DOMAIN`.
+
 ## Deploy no PythonAnywhere (SQLite)
 
 1. Clonar o repositório no console Bash do PythonAnywhere e criar o ambiente virtual com Python 3.12+:
