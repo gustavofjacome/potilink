@@ -25,13 +25,14 @@ Build estático:
 mkdocs build --strict
 ```
 
-## Deploy no Render (Blueprint)
+## Deploy no Render (Blueprint com SQLite)
 
-O repositório contém os artefatos necessários para provisionamento automático via Render Blueprint:
+O repositório contém os artefatos para deploy via Render Blueprint usando SQLite (sem banco externo obrigatório):
 
-- `render.yaml`: provisiona o banco PostgreSQL (`potilinkdb`) e o serviço web Python (`potilink`).
-- `build.sh`: instala dependências de `requirements.txt`, executa `collectstatic` e aplica as migrations usando `potilink.settings.production`.
-- `potilink/settings/production.py`: configura `DATABASE_URL` via `dj-database-url`, estáticos comprimidos com WhiteNoise (`CompressedManifestStaticFilesStorage`), cabeçalhos de segurança HTTPS, `ALLOWED_HOSTS` e `CSRF_TRUSTED_ORIGINS` a partir de `RENDER_EXTERNAL_HOSTNAME`.
+- `render.yaml`: provisiona o serviço web Python (`potilink`) com `buildCommand: "./build.sh"` e `startCommand: "./start.sh"`.
+- `build.sh`: instala dependências de `requirements.txt`, executa `collectstatic` e aplica migrations.
+- `start.sh`: garante `collectstatic` e `migrate` na inicialização e sobe o Gunicorn (`--workers 1 --threads 4`).
+- `potilink/settings/production.py`: usa SQLite por padrão (ou PostgreSQL automaticamente se `DATABASE_URL` for definida), WhiteNoise (`CompressedManifestStaticFilesStorage`), HTTPS e `RENDER_EXTERNAL_HOSTNAME`.
 
 ### Variáveis de ambiente em produção
 
@@ -40,10 +41,10 @@ O repositório contém os artefatos necessários para provisionamento automátic
 | `DJANGO_SETTINGS_MODULE` | `render.yaml` | `potilink.settings.production` |
 | `SECRET_KEY` | `generateValue: true` | Chave secreta da aplicação |
 | `DEBUG` | `render.yaml` | `False` |
-| `DATABASE_URL` | `fromDatabase` (`potilinkdb`) | String de conexão PostgreSQL |
 | `RENDER_EXTERNAL_HOSTNAME` | Automática (Render) | Domínio público usado em `ALLOWED_HOSTS` e `CSRF_TRUSTED_ORIGINS` |
-| `WEB_CONCURRENCY` | `render.yaml` | Número de workers Gunicorn/Uvicorn (`4`) |
-| `ADMIN_PASSWORD` | Opcional (manual) | Se definida, cria automaticamente o superusuário `admin` durante o `build.sh` |
+| `WEB_CONCURRENCY` | `render.yaml` | Número de workers Gunicorn (`1`, adequado para SQLite) |
+| `DATABASE_URL` | Opcional (manual) | Se definida (ex.: Neon Postgres), substitui automaticamente o SQLite |
+| `ADMIN_PASSWORD` | Opcional (manual) | Se definida, cria automaticamente o superusuário `admin` |
 
 ## Deploy no Koyeb
 

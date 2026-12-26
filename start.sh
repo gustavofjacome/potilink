@@ -15,4 +15,7 @@ if not User.objects.filter(username=username).exists():
 "
 fi
 
-exec gunicorn potilink.wsgi:application --bind "0.0.0.0:${PORT:-8000}" --workers "${WEB_CONCURRENCY:-2}"
+exec gunicorn potilink.wsgi:application \
+  --bind "0.0.0.0:${PORT:-8000}" \
+  --workers "${WEB_CONCURRENCY:-1}" \
+  --threads 4
