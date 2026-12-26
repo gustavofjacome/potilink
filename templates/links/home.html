@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block brand_href %}#topo{% endblock %}
+
+{% block header_nav %}
+  <nav class="site-nav" aria-label="Principal">
+    <a href="#recursos">Recursos</a>
+    <a href="#como-funciona">Como funciona</a>
+    <a href="#duvidas">Dúvidas</a>
+  </nav>
+{% endblock %}
+
+{% block header_actions %}
+  {% if user.is_authenticated %}
+    <a href="{% url 'painel' %}" class="header-cta header-cta--highlight shadow-hard-sm">Painel</a>
+    <form method="post" action="{% url 'sair' %}">
+      {% csrf_token %}
+      <button type="submit" class="header-link-btn">Sair</button>
+    </form>
+  {% else %}
+    <a href="{% url 'entrar' %}" class="header-link">Entrar</a>
+    <a href="#topo" class="header-cta shadow-hard-sm" data-focus-input>Encurtar agora</a>
+  {% endif %}
+{% endblock %}
+
+{% block content %}
+  <main>
+    <section id="topo" class="container hero">
+      <div class="hero-grid">
+        <div>
+          <span class="hero-pill">Grátis e sem cadastro</span>
+
+          <h1 class="hero-title">
+            Link gigante?<br>
+            <span class="hero-highlight">Deixa curtinho.</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            O Potilink transforma qualquer endereço comprido em um link pequeno, bonito e fácil de compartilhar.
+          </p>
+
+          {% include "partials/shortener_form.html" %}
+
+          {% if links %}
+            <ul class="results-list" aria-label="Seus links encurtados">
+              {% for link in links %}
+                {% include "partials/link_card.html" with link=link %}
+              {% endfor %}
+            </ul>
+            {% if user.is_authenticated %}
+              <p class="panel-shortcut">
+                <a href="{% url 'painel' %}">Ver estatísticas completas no meu painel →</a>
+              </p>
+            {% endif %}
+          {% endif %}
+        </div>
+
+        <aside class="hero-demo" aria-hidden="true">
+          <div class="demo-badge">-85%<br>letras</div>
+          <div class="demo-card demo-card-before">
+            <span class="demo-label">Antes</span>
+            <p class="demo-url-long">https://www.lojadapraia.com.br/produtos/categoria/verao-2027/camisetas?cor=azul&amp;tamanho=m&amp;origem=campanha-instagram</p>
+          </div>
+          <div class="demo-card demo-card-after shadow-hard">
+            <span class="demo-label">Depois</span>
+            <p class="demo-url-short">potilink.com/verao</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    {% include "partials/home_sections.html" %}
+  </main>
+{% endblock %}

@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Painel — Potilink{% endblock %}
+
+{% block header_actions %}
+  <a href="{% url 'home' %}" class="header-link">Início</a>
+  <span class="user-badge">@{{ user.username }}</span>
+  <form method="post" action="{% url 'sair' %}">
+    {% csrf_token %}
+    <button type="submit" class="header-cta shadow-hard-sm">Sair</button>
+  </form>
+{% endblock %}
+
+{% block content %}
+  <main class="container dashboard-page">
+    <div class="dashboard-head">
+      <div>
+        <span class="hero-pill">Painel de estatísticas</span>
+        <h1 class="dashboard-title">Olá, {{ user.username }}!</h1>
+      </div>
+    </div>
+
+    <section class="stats-grid" aria-label="Resumo dos seus links">
+      <article class="stat-card">
+        <span class="stat-label">Total de links</span>
+        <strong class="stat-value">{{ stats.total_links }}</strong>
+        <span class="stat-meta">salvos na sua conta</span>
+      </article>
+
+      <article class="stat-card stat-card--highlight">
+        <span class="stat-label">Total de cliques</span>
+        <strong class="stat-value">{{ stats.total_cliques }}</strong>
+        <span class="stat-meta">acessos registrados</span>
+      </article>
+
+      <article class="stat-card stat-card--mint">
+        <span class="stat-label">Links ativos</span>
+        <strong class="stat-value">{{ stats.links_ativos }}</strong>
+        <span class="stat-meta">{{ stats.links_inativos }} inativo{% if stats.links_inativos != 1 %}s{% endif %}</span>
+      </article>
+
+      <article class="stat-card stat-card--primary">
+        <span class="stat-label">Mais clicado</span>
+        {% if stats.link_mais_clicado %}
+          <strong class="stat-value stat-value--mono">/{{ stats.link_mais_clicado.codigo }}</strong>
+          <span class="stat-meta">{{ stats.link_mais_clicado.total_acesso }} {% if stats.link_mais_clicado.total_acesso == 1 %}clique{% else %}cliques{% endif %}</span>
+        {% else %}
+          <strong class="stat-value">—</strong>
+          <span class="stat-meta">Nenhum link ainda</span>
+        {% endif %}
+      </article>
+    </section>
+
+    <section class="dashboard-section">
+      <h2 class="dashboard-subtitle">Encurtar novo link</h2>
+      {% include "partials/shortener_form.html" with next_page="painel" %}
+    </section>
+
+    <section class="dashboard-section">
+      <h2 class="dashboard-subtitle">Meus links ({{ stats.total_links }})</h2>
+
+      {% if links %}
+        <ul class="results-list" aria-label="Meus links encurtados">
+          {% for link in links %}
+            {% include "partials/link_card.html" with link=link mostrar_data=True next_page="painel" %}
+          {% endfor %}
+        </ul>
+      {% else %}
+        <div class="empty-state">
+          <p>Você ainda não tem nenhum link salvo na sua conta. Use o campo acima para encurtar o primeiro!</p>
+        </div>
+      {% endif %}
+    </section>
+  </main>
+{% endblock %}

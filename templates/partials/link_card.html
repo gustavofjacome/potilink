@@ -1,0 +1,69 @@
+{% load static %}
+{% url 'redirecionar' link.codigo as link_path %}
+<li class="result-item{% if not link.ativo %} is-inactive{% endif %}">
+  <div class="result-info">
+    <div class="result-top-row">
+      <a href="{{ link_path }}" target="_blank" rel="noopener noreferrer" class="result-short">
+        {{ request.get_host }}{{ link_path }}
+      </a>
+      <span class="result-clicks">
+        {{ link.total_acesso }} {% if link.total_acesso == 1 %}clique{% else %}cliques{% endif %}
+      </span>
+      {% if mostrar_data %}
+        <span class="result-date">Criado em {{ link.criado_em|date:"d/m/Y H:i" }}</span>
+      {% endif %}
+      {% if not link.ativo %}
+        <span class="result-status-badge">Inativo</span>
+      {% endif %}
+    </div>
+    <p class="result-original" title="{{ link.url_original }}">{{ link.url_original }}</p>
+  </div>
+
+  <div class="result-actions">
+    <button
+      type="button"
+      class="action-btn copy-btn"
+      data-copy-url="{{ request.scheme }}://{{ request.get_host }}{{ link_path }}"
+    >
+      <img src="{% static 'links/icons/copy.svg' %}" alt="" class="action-btn-icon icon-copy" aria-hidden="true">
+      <img src="{% static 'links/icons/check.svg' %}" alt="" class="action-btn-icon icon-check" aria-hidden="true" hidden>
+      <span class="copy-label">Copiar</span>
+    </button>
+
+    <button
+      type="button"
+      class="action-btn qr-btn"
+      data-qr-src="{% url 'qrcode_link' link.codigo %}"
+      data-qr-download="{% url 'qrcode_link' link.codigo %}?download=1"
+      data-qr-label="{{ request.get_host }}{{ link_path }}"
+      title="Ver QR Code"
+    >
+      <img src="{% static 'links/icons/qr-code.svg' %}" alt="" class="action-btn-icon" aria-hidden="true">
+      <span>QR</span>
+    </button>
+
+    <form method="post" action="{% url 'alterar_status' link.codigo %}">
+      {% csrf_token %}
+      {% if next_page %}
+        <input type="hidden" name="next" value="{{ next_page }}">
+      {% endif %}
+      <button type="submit" class="action-btn status-btn{% if not link.ativo %} is-reactivate{% endif %}">
+        {% if link.ativo %}Desativar{% else %}Ativar{% endif %}
+      </button>
+    </form>
+
+    <form
+      method="post"
+      action="{% url 'excluir_link' link.codigo %}"
+      data-confirm="Tem certeza que deseja excluir o link /{{ link.codigo }}? Essa ação não pode ser desfeita."
+    >
+      {% csrf_token %}
+      {% if next_page %}
+        <input type="hidden" name="next" value="{{ next_page }}">
+      {% endif %}
+      <button type="submit" class="action-btn delete-btn" aria-label="Excluir link /{{ link.codigo }}" title="Excluir link">
+        <img src="{% static 'links/icons/trash.svg' %}" alt="" class="action-btn-icon" aria-hidden="true">
+      </button>
+    </form>
+  </div>
+</li>

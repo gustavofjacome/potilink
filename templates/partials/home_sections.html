@@ -1,0 +1,149 @@
+{% load static %}
+
+<!-- Faixa Divisória -->
+<div class="divider-strip" aria-hidden="true">
+  <div class="container divider-strip-inner">
+    <span>COLE</span>
+    <span class="divider-dot">●</span>
+    <span>ENCURTE</span>
+    <span class="divider-dot">●</span>
+    <span>COMPARTILHE</span>
+    <span class="divider-dot">●</span>
+    <span>ACOMPANHE OS CLIQUES</span>
+  </div>
+</div>
+
+<!-- Recursos -->
+<section id="recursos" class="container section">
+  <h2 class="section-title">Pequeno no tamanho, grande no que faz.</h2>
+
+  <div class="features-grid">
+    <article class="feature-card">
+      <div class="feature-icon feature-icon--highlight" aria-hidden="true">
+        <img src="{% static 'links/icons/zap.svg' %}" alt="">
+      </div>
+      <h3>Pronto em um clique</h3>
+      <p>Cole, aperte Encurtar e copie. Sem cadastro e sem formulário.</p>
+    </article>
+
+    <article class="feature-card">
+      <div class="feature-icon feature-icon--mint" aria-hidden="true">
+        <img src="{% static 'links/icons/sparkles.svg' %}" alt="">
+      </div>
+      <h3>Link com a sua cara</h3>
+      <p>Troque as letras aleatórias por um nome fácil de lembrar e de falar.</p>
+    </article>
+
+    <article class="feature-card">
+      <div class="feature-icon feature-icon--primary" aria-hidden="true">
+        <img src="{% static 'links/icons/chart-column.svg' %}" alt="">
+      </div>
+      <h3>Veja quem clicou</h3>
+      <p>Acompanhe quantos cliques cada link recebeu no seu painel.</p>
+    </article>
+
+    <article class="feature-card">
+      <div class="feature-icon feature-icon--mint" aria-hidden="true">
+        <img src="{% static 'links/icons/qr-code.svg' %}" alt="">
+      </div>
+      <h3>QR Code junto</h3>
+      <p>Cada link ganha um QR Code em SVG para usar em cartazes, cardápios e embalagens.</p>
+    </article>
+
+    <article class="feature-card">
+      <div class="feature-icon feature-icon--primary" aria-hidden="true">
+        <img src="{% static 'links/icons/shield-check.svg' %}" alt="">
+      </div>
+      <h3>Controle total</h3>
+      <p>Desative, reative ou exclua qualquer link quando quiser, com privacidade.</p>
+    </article>
+
+    <article class="feature-card">
+      <div class="feature-icon feature-icon--highlight" aria-hidden="true">
+        <img src="{% static 'links/icons/mouse-pointer-click.svg' %}" alt="">
+      </div>
+      <h3>Funciona em todo lugar</h3>
+      <p>WhatsApp, Instagram, e-mail ou SMS: o link curto abre em qualquer aparelho.</p>
+    </article>
+  </div>
+</section>
+
+<!-- Como Funciona -->
+<section id="como-funciona" class="section how-section">
+  <div class="container">
+    <h2 class="section-title">Três passos e pronto.</h2>
+
+    <ol class="steps-list">
+      <li class="step-item">
+        <span class="step-number">1</span>
+        <h3>Cole o link</h3>
+        <p>Pegue aquele endereço comprido e cole no campo.</p>
+      </li>
+      <li class="step-item">
+        <span class="step-number">2</span>
+        <h3>Encurte</h3>
+        <p>Em um segundo ele vira um link curtinho.</p>
+      </li>
+      <li class="step-item">
+        <span class="step-number">3</span>
+        <h3>Compartilhe</h3>
+        <p>Copie ou baixe o QR Code e mande para quem quiser.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- Dúvidas Frequentes -->
+<section id="duvidas" class="container-narrow section">
+  <h2 class="section-title">Dúvidas comuns</h2>
+
+  <div class="faq-list">
+    <div class="faq-item">
+      <button type="button" class="faq-trigger" aria-expanded="false">
+        <span>Preciso criar uma conta?</span>
+        <img src="{% static 'links/icons/chevron-down.svg' %}" alt="" class="faq-chevron" aria-hidden="true">
+      </button>
+      <div class="faq-answer">
+        <p>Não. É só colar o link e encurtar. A conta é opcional, para quem quer acompanhar os cliques e manter o histórico em qualquer aparelho.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button type="button" class="faq-trigger" aria-expanded="false">
+        <span>O link curto para de funcionar depois de um tempo?</span>
+        <img src="{% static 'links/icons/chevron-down.svg' %}" alt="" class="faq-chevron" aria-hidden="true">
+      </button>
+      <div class="faq-answer">
+        <p>Não. Depois de criado, o link continua levando para o mesmo endereço — a menos que você escolha desativar ou excluir.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button type="button" class="faq-trigger" aria-expanded="false">
+        <span>Posso escolher o final do link?</span>
+        <img src="{% static 'links/icons/chevron-down.svg' %}" alt="" class="faq-chevron" aria-hidden="true">
+      </button>
+      <div class="faq-answer">
+        <p>Sim. Você pode trocar o código aleatório por um nome, desde que ele ainda esteja livre.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button type="button" class="faq-trigger" aria-expanded="false">
+        <span>É gratuito?</span>
+        <img src="{% static 'links/icons/chevron-down.svg' %}" alt="" class="faq-chevron" aria-hidden="true">
+      </button>
+      <div class="faq-answer">
+        <p>Sim, encurtar links, acompanhar cliques e gerar QR Codes é gratuito.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Banner CTA -->
+<section class="container cta-wrap">
+  <div class="cta-banner shadow-hard">
+    <h2>Tem um link comprido aí? Manda pra cá.</h2>
+    <a href="#topo" class="cta-button" data-focus-input>Encurtar meu link</a>
+  </div>
+</section>

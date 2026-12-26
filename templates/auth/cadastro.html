@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}Criar conta — Potilink{% endblock %}
+
+{% block header_actions %}
+  <a href="{% url 'home' %}" class="header-link">Início</a>
+  <a href="{% url 'entrar' %}" class="header-cta shadow-hard-sm">Entrar</a>
+{% endblock %}
+
+{% block content %}
+  <main class="container auth-page">
+    <section class="auth-card shadow-hard">
+      <span class="hero-pill">Conta gratuita</span>
+      <h1 class="auth-title">Crie sua conta</h1>
+      <p class="auth-subtitle">Seus links criados agora serão salvos na sua conta com estatísticas de cliques.</p>
+
+      {% if form.non_field_errors %}
+        <div class="auth-alert" role="alert">
+          {{ form.non_field_errors.0 }}
+        </div>
+      {% endif %}
+
+      <form method="post" class="auth-form">
+        {% csrf_token %}
+
+        <div class="auth-field">
+          <label for="id_username">Nome de usuário</label>
+          <input
+            id="id_username"
+            name="username"
+            type="text"
+            value="{{ form.username.value|default:'' }}"
+            autocomplete="username"
+            required
+          >
+          {% if form.username.errors %}
+            <p class="form-error">{{ form.username.errors.0 }}</p>
+          {% endif %}
+        </div>
+
+        <div class="auth-field">
+          <label for="id_password1">Senha</label>
+          <input
+            id="id_password1"
+            name="password1"
+            type="password"
+            autocomplete="new-password"
+            required
+          >
+          {% if form.password1.errors %}
+            <p class="form-error">{{ form.password1.errors.0 }}</p>
+          {% endif %}
+        </div>
+
+        <div class="auth-field">
+          <label for="id_password2">Confirmar senha</label>
+          <input
+            id="id_password2"
+            name="password2"
+            type="password"
+            autocomplete="new-password"
+            required
+          >
+          {% if form.password2.errors %}
+            <p class="form-error">{{ form.password2.errors.0 }}</p>
+          {% endif %}
+        </div>
+
+        <button type="submit" class="shortener-submit auth-submit">Criar conta</button>
+      </form>
+
+      <p class="auth-footer">
+        Já tem uma conta? <a href="{% url 'entrar' %}">Entrar</a>
+      </p>
+    </section>
+  </main>
+{% endblock %}

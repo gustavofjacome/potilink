@@ -1,0 +1,54 @@
+{% load static %}
+<form method="post" action="{% url 'home' %}" class="shortener-wrapper" novalidate>
+  {% csrf_token %}
+  {% if next_page %}
+    <input type="hidden" name="next" value="{{ next_page }}">
+  {% endif %}
+
+  <div class="shortener-form shadow-hard">
+    <label for="link" class="sr-only">Cole aqui o seu link gigante</label>
+    <div class="shortener-input-wrap">
+      <img src="{% static 'links/icons/link.svg' %}" alt="" class="shortener-input-icon" aria-hidden="true">
+      <input
+        id="link"
+        name="url_original"
+        type="url"
+        class="shortener-input"
+        placeholder="Cole aqui o seu link gigante"
+        value="{{ form.url_original.value|default:'' }}"
+        {% if form.url_original.errors %}aria-invalid="true" aria-describedby="link-erro"{% endif %}
+        required
+      >
+    </div>
+    <button type="submit" class="shortener-submit">
+      <span>Encurtar</span>
+      <img src="{% static 'links/icons/arrow-right.svg' %}" alt="" class="shortener-submit-icon" aria-hidden="true">
+    </button>
+  </div>
+
+  <div class="custom-slug-row">
+    <label for="codigo" class="custom-slug-prefix">{{ request.get_host }}/</label>
+    <input
+      id="codigo"
+      name="codigo_personalizado"
+      type="text"
+      maxlength="30"
+      class="custom-slug-input"
+      placeholder="codigo-personalizado (opcional)"
+      value="{{ form.codigo_personalizado.value|default:'' }}"
+      {% if form.codigo_personalizado.errors %}aria-invalid="true" aria-describedby="codigo-erro"{% endif %}
+    >
+  </div>
+</form>
+
+{% if form.url_original.errors %}
+  <p id="link-erro" role="alert" class="form-error">
+    {{ form.url_original.errors.0 }}
+  </p>
+{% endif %}
+
+{% if form.codigo_personalizado.errors %}
+  <p id="codigo-erro" role="alert" class="form-error">
+    {{ form.codigo_personalizado.errors.0 }}
+  </p>
+{% endif %}

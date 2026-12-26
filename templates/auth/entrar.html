@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Entrar — Potilink{% endblock %}
+
+{% block header_actions %}
+  <a href="{% url 'home' %}" class="header-link">Início</a>
+  <a href="{% url 'cadastro' %}" class="header-cta shadow-hard-sm">Criar conta</a>
+{% endblock %}
+
+{% block content %}
+  <main class="container auth-page">
+    <section class="auth-card shadow-hard">
+      <span class="hero-pill">Acompanhe seus cliques</span>
+      <h1 class="auth-title">Entrar na sua conta</h1>
+      <p class="auth-subtitle">Veja todos os seus links encurtados e estatísticas em um só lugar.</p>
+
+      {% if form.non_field_errors %}
+        <div class="auth-alert" role="alert">
+          {{ form.non_field_errors.0 }}
+        </div>
+      {% endif %}
+
+      <form method="post" class="auth-form">
+        {% csrf_token %}
+        {% if next %}
+          <input type="hidden" name="next" value="{{ next }}">
+        {% endif %}
+
+        <div class="auth-field">
+          <label for="id_username">Usuário</label>
+          <input
+            id="id_username"
+            name="username"
+            type="text"
+            value="{{ form.username.value|default:'' }}"
+            autocomplete="username"
+            required
+          >
+          {% if form.username.errors %}
+            <p class="form-error">{{ form.username.errors.0 }}</p>
+          {% endif %}
+        </div>
+
+        <div class="auth-field">
+          <label for="id_password">Senha</label>
+          <input
+            id="id_password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            required
+          >
+          {% if form.password.errors %}
+            <p class="form-error">{{ form.password.errors.0 }}</p>
+          {% endif %}
+        </div>
+
+        <button type="submit" class="shortener-submit auth-submit">Entrar</button>
+      </form>
+
+      <p class="auth-footer">
+        Ainda não tem conta? <a href="{% url 'cadastro' %}">Criar conta grátis</a>
+      </p>
+    </section>
+  </main>
+{% endblock %}
