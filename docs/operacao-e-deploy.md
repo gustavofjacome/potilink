@@ -45,6 +45,23 @@ O repositório contém os artefatos necessários para provisionamento automátic
 | `WEB_CONCURRENCY` | `render.yaml` | Número de workers Gunicorn/Uvicorn (`4`) |
 | `ADMIN_PASSWORD` | Opcional (manual) | Se definida, cria automaticamente o superusuário `admin` durante o `build.sh` |
 
+## Deploy no PythonAnywhere (SQLite)
+
+1. Clonar o repositório no console Bash do PythonAnywhere e criar o ambiente virtual com Python 3.12+:
+
+```bash
+git clone https://github.com/gustavofjacome/potilink.git
+cd potilink
+python3.12 -m venv .venv
+source .venv/bin/activate
+pip install Django==6.1.4 segno==1.6.6 whitenoise>=6.8.0
+python manage.py migrate --settings=potilink.settings.production
+python manage.py collectstatic --noinput --settings=potilink.settings.production
+```
+
+2. Na aba **Web**, criar uma aplicação manual (Python 3.12), apontar **Virtualenv** para `/home/<usuario>/potilink/.venv` e **Static files** (`/static/` → `/home/<usuario>/potilink/staticfiles`).
+3. No arquivo WSGI da aba **Web**, definir `SECRET_KEY`, `ALLOWED_HOSTS`, `DJANGO_SETTINGS_MODULE = "potilink.settings.production"` e importar `application` de `potilink.wsgi`.
+
 ## Teste local de páginas `404` e `403`
 
 ```bash
